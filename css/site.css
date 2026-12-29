@@ -417,7 +417,7 @@ main:focus { outline: none; }
   transition: color var(--dur-1) var(--ease), background-color var(--dur-1) var(--ease);
 }
 .nav-list a:hover { color: var(--color-brand); background: var(--color-card-opaque); }
-.nav-list a[aria-current="true"] { color: var(--color-brand); box-shadow: inset 0 -2px 0 var(--color-brand-indigo); border-radius: 0; }
+.nav-list a[aria-current="true"] { color: var(--color-text-heading); background: var(--color-portrait-panel); }
 
 .topbar-actions {
   display: flex;
@@ -489,11 +489,9 @@ main:focus { outline: none; }
   font-size: 15px;
   font-weight: 700;
   color: var(--color-link);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
+  text-decoration: none;
 }
-.text-link:hover { text-decoration-thickness: 2px; }
+.text-link:hover { color: var(--color-brand); }
 .text-link .icon { width: 15px; height: 15px; }
 
 /* Badges and chips */
@@ -897,13 +895,10 @@ main:focus { outline: none; }
   font-weight: 700;
   letter-spacing: -0.02em;
   color: var(--color-panel-text);
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-decoration-color: var(--color-panel-accent);
-  text-underline-offset: 6px;
+  text-decoration: none;
   overflow-wrap: anywhere;
 }
-.email-link:hover { text-decoration-thickness: 3px; }
+.email-link:hover { color: var(--color-panel-accent); }
 .email-link .icon { width: 24px; height: 24px; color: var(--color-panel-accent); }
 
 .btn-on-panel { background: var(--color-panel-btn-bg); color: var(--color-panel-btn-text); }
@@ -925,7 +920,8 @@ main:focus { outline: none; }
 .footer-inner { display: grid; gap: var(--space-3); font-size: 14px; color: var(--color-text-muted); }
 .footer-name { font-weight: 700; color: var(--color-text-heading); }
 .footer-links { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-5); }
-.footer-links a { display: inline-block; padding-block: var(--space-2); font-weight: 600; text-underline-offset: 4px; }
+.footer-links a { display: inline-block; padding-block: var(--space-2); font-weight: 600; text-decoration: none; }
+.footer-links a:hover { color: var(--color-brand); }
 
 /* Standalone page (404) */
 .standalone {
