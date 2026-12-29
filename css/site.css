@@ -70,6 +70,8 @@
   --color-portrait-panel: #dfe3ff;
   --color-portrait-ring:  #007580;
   --color-chip-bg:        #ffffff;
+  --color-logo-f:         #000261;
+  --color-logo-d:         #007580;
 
   /* The contact panel keeps its navy in both themes. */
   --color-panel-bg:         #000261;
@@ -166,6 +168,8 @@
     --color-portrait-panel: #44448c;
     --color-portrait-ring:  #00c4d6;
     --color-chip-bg:        #1c1c27;
+    --color-logo-f:         #ffffff;
+    --color-logo-d:         #00c4d6;
 
     --color-panel-bg:         #17173f;
     --color-panel-text:       #f1f2f9;
@@ -234,6 +238,8 @@
   --color-portrait-panel: #44448c;
   --color-portrait-ring:  #00c4d6;
   --color-chip-bg:        #1c1c27;
+  --color-logo-f:         #ffffff;
+  --color-logo-d:         #00c4d6;
 
   --color-panel-bg:         #17173f;
   --color-panel-text:       #f1f2f9;
@@ -400,9 +406,10 @@ main:focus { outline: none; }
   letter-spacing: -0.01em;
   text-decoration: none;
 }
-.brand-mark { width: 32px; height: 32px; flex: none; }
-.brand-mark-bg { fill: var(--color-btn-primary-bg); }
-.brand-mark-fg { fill: var(--color-btn-primary-text); }
+/* The logo mark: an F and a D on one stem, with one opening in the D. */
+.brand-mark { width: 31.25px; height: 30px; flex: none; overflow: visible; }
+.brand-mark-f { fill: var(--color-logo-f); }
+.brand-mark-d { fill: var(--color-logo-d); }
 
 .nav { margin-left: auto; display: none; }
 .nav-list { display: flex; gap: var(--space-1); }
@@ -1081,6 +1088,7 @@ main:focus { outline: none; }
 @keyframes outline-in  { from { opacity: 0; transform: translate(0, 0); } }
 @keyframes grow-x      { from { transform: scaleX(0); } }
 @keyframes pop         { from { opacity: 0; transform: scale(0.5); } }
+@keyframes logo-d      { from { opacity: 0; transform: translateX(6px); } }
 @keyframes progress    { to   { transform: scaleX(1); } }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -1098,6 +1106,9 @@ main:focus { outline: none; }
   .hero-copy > :nth-child(6) { animation-delay: 300ms; }
   .hero-portrait { animation-delay: 100ms; }
   .proof-strip   { animation-delay: 380ms; }
+
+  /* The logo's D slides in to meet the F, once. */
+  .brand-mark-d { animation: logo-d var(--dur-3) var(--ease) 120ms backwards; }
 
   /* ---- Reveal on scroll ----
      site.js adds .reveal-run just before a block scrolls into view.
