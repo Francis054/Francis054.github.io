@@ -954,7 +954,6 @@ main:focus { outline: none; }
   .timeline-item { grid-template-columns: 180px minmax(0, 1fr); gap: var(--space-5); }
   .footer-inner { grid-template-columns: auto 1fr; align-items: center; column-gap: var(--space-6); }
   .footer-links { justify-content: flex-end; }
-  .footer-note { grid-column: 1 / -1; }
 }
 
 @media (min-width: 860px) {
