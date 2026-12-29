@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <title>Francis Dey | Software developer and security tester</title>
+  <meta name="description" content="Francis Dey builds web applications and tests them for security weaknesses. Based in Ghana. Open to junior penetration testing, application security and software developer roles.">
+  <meta name="author" content="Francis Dey">
+  <link rel="canonical" href="https://francis054.github.io/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Francis Dey">
+  <meta property="og:title" content="Francis Dey | Software developer and security tester">
+  <meta property="og:description" content="I build web applications and test them for security weaknesses. See my projects, training and contact details.">
+  <meta property="og:url" content="https://francis054.github.io/">
+  <meta property="og:image" content="https://francis054.github.io/assets/img/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Francis Dey, software developer and security tester, Ghana">
+  <meta property="og:locale" content="en_GB">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <meta name="theme-color" content="#fcf9f8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111118" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <!-- Sets the saved theme before first paint. Keep it before the stylesheet. -->
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/site.js" defer></script>
+</head>
+<body>
+
+<!-- Icon symbols, used with <use href="#i-...">. Outline shapes from Tabler Icons (MIT). -->
+<svg class="icon-sheet" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <symbol id="i-sun" viewBox="0 0 24 24"><path d="M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/><path d="M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M12 6h-6a2 2 0 0 0 -2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-6"/><path d="M11 13l9 -9"/><path d="M15 4h5v5"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><path d="M7 7m0 2.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667z"/><path d="M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5l10 -10"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z"/><path d="M9 9l1 0"/><path d="M9 13l6 0"/><path d="M9 17l6 0"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M8 11v5"/><path d="M8 8v.01"/><path d="M12 16v-5"/><path d="M16 16v-3a2 2 0 1 0 -4 0"/><path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10z"/><path d="M3 7l9 6l9 -6"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12l14 0"/><path d="M13 18l6 -6"/><path d="M13 6l6 6"/></symbol>
+  <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5l0 14"/><path d="M18 13l-6 6"/><path d="M6 13l6 6"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/><path d="M17.657 16.657l-4.243 4.243a2 2 0 0 1 -2.827 0l-4.244 -4.243a8 8 0 1 1 11.314 0z"/></symbol>
+</svg>
+
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="topbar">
+  <div class="container topbar-inner">
+    <a class="brand" href="#top" aria-label="Francis Dey, back to top">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <rect class="brand-mark-bg" width="32" height="32" rx="7"/>
+        <path class="brand-mark-fg" d="M7 9h8v2.6H9.9v3h4.3v2.5H9.9V23H7z"/>
+        <path class="brand-mark-fg" fill-rule="evenodd" d="M17 9h3.6c3.7 0 6.1 2.7 6.1 7s-2.4 7-6.1 7H17zM19.9 11.6v8.8h.6c2 0 3.2-1.6 3.2-4.4s-1.2-4.4-3.2-4.4z"/>
+      </svg>
+      <span class="brand-name">Francis Dey</span>
+    </a>
+
+    <nav class="nav" aria-label="Sections">
+      <ul class="nav-list">
+        <li><a href="#work">Work</a></li>
+        <li><a href="#more">More projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#training">Training</a></li>
+        <li><a href="#skills">Skills</a></li>
+      </ul>
+    </nav>
+
+    <div class="topbar-actions">
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode">
+        <svg class="icon icon-moon"><use href="#i-moon"/></svg>
+        <svg class="icon icon-sun"><use href="#i-sun"/></svg>
+      </button>
+      <a class="btn btn-primary btn-compact" href="#contact">Contact</a>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <!-- ============ Hero ============ -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Software developer · Security tester</p>
+        <h1 class="hero-title" id="hero-title">Francis Dey</h1>
+        <p class="hero-lead">I build web applications and test them for security weaknesses.</p>
+        <p class="hero-text">I trained in cybersecurity and I write software. I am looking for a junior role in penetration testing, application security or software development, working remotely with an international team.</p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="#work">
+            See my work
+            <svg class="icon"><use href="#i-arrow-down"/></svg>
+          </a>
+          <a class="btn btn-secondary btn-lg" href="#contact">Contact me</a>
+        </div>
+
+        <ul class="hero-meta">
+          <li>
+            <svg class="icon"><use href="#i-pin"/></svg>
+            Ghana
+          </li>
+          <li>
+            <span class="status-dot" aria-hidden="true"></span>
+            Open to junior roles, remote
+          </li>
+        </ul>
+      </div>
+
+      <div class="hero-portrait">
+        <div class="portrait-frame">
+          <img src="assets/img/francis-dey.webp" width="879" height="1440" alt="Portrait of Francis Dey, wearing glasses and a patterned navy shirt, arms crossed." fetchpriority="high">
+        </div>
+        <a class="focus-card" href="#shellmentor">
+          <span class="micro-label">Current focus</span>
+          <span class="focus-card-title">ShellMentor</span>
+          <span class="focus-card-text">A platform for learning security in a real browser terminal.</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="container">
+      <dl class="proof-strip">
+        <div class="proof">
+          <dt>160+</dt>
+          <dd>automated tests in ShellMentor</dd>
+        </div>
+        <div class="proof">
+          <dt>10</dt>
+          <dd>findings in a team penetration test report (simulated client)</dd>
+        </div>
+        <div class="proof">
+          <dt>Oct–Dec</dt>
+          <dd>2026 cybersecurity bootcamp, completed</dd>
+        </div>
+        <div class="proof">
+          <dt>3.85</dt>
+          <dd>GPA out of 4.00, BSc Software Development, in progress</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ============ Main projects ============ -->
+  <section class="section" id="work" aria-labelledby="work-title">
+    <div class="container">
+      <header class="section-head">
+        <p class="eyebrow">Main projects</p>
+        <h2 class="section-title" id="work-title">Three projects that show how I work</h2>
+        <p class="section-intro">Two applications I built, and one penetration test I did with a team. Each one links to the code or the report.</p>
+      </header>
+
+      <!-- ShellMentor -->
+      <article class="case" id="shellmentor" aria-labelledby="case-1-title">
+        <figure class="case-media">
+          <div class="shot">
+            <img src="assets/img/shellmentor.webp" width="1400" height="875" loading="lazy" decoding="async" alt="ShellMentor screen: a browser terminal showing an Nmap scan of a practice target, with a toolkit panel and an AI coach below.">
+          </div>
+          <figcaption>The terminal mission screen. Lab targets have no internet access.</figcaption>
+        </figure>
+
+        <div class="case-body">
+          <p class="case-kicker">
+            <span class="case-number">01</span>
+            <span>Personal project · December 2026</span>
+            <span class="badge badge-mint">Current focus</span>
+          </p>
+          <h3 class="case-title" id="case-1-title">ShellMentor</h3>
+          <p class="case-summary">A self-hosted platform for learning cybersecurity in a real browser terminal.</p>
+
+          <dl class="case-points">
+            <div>
+              <dt>Problem</dt>
+              <dd>Security skills come from typing real commands against real targets. Beginners need a safe place to do that.</dd>
+            </div>
+            <div>
+              <dt>What I built</dt>
+              <dd>30 terminal missions, 24 short lessons and six career paths, with learner and instructor access. Each lab runs in an isolated container with no internet access.</dd>
+            </div>
+            <div>
+              <dt>Proof</dt>
+              <dd>More than 160 automated tests with pytest and Vitest. API keys are encrypted and there is an audit log.</dd>
+            </div>
+          </dl>
+
+          <ul class="chips" aria-label="Built with">
+            <li>React</li><li>TypeScript</li><li>Material UI</li><li>Django REST Framework</li><li>PostgreSQL</li><li>Celery</li><li>Redis</li><li>Docker</li><li>Nginx</li>
+          </ul>
+
+          <div class="case-links">
+            <a class="btn btn-primary" href="https://github.com/Francis054/ShellMentor" target="_blank" rel="noopener noreferrer">
+              <svg class="icon"><use href="#i-github"/></svg>
+              View the code<span class="visually-hidden"> for ShellMentor on GitHub (opens in a new tab)</span>
+            </a>
+            <span class="case-note">No live demo. It is self-hosted.</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Hat-PenTest AI -->
+      <article class="case case-flip" id="hat-pentest-ai" aria-labelledby="case-2-title">
+        <figure class="case-media">
+          <div class="shot">
+            <img src="assets/img/hat-pentest-ai.webp" width="1400" height="875" loading="lazy" decoding="async" alt="Hat-PenTest AI report screen: a plain-language summary of a test run against OWASP Juice Shop, marked 2 critical and 2 high, with the tools used listed below.">
+          </div>
+          <figcaption>A report from a test run against OWASP Juice Shop, a practice app.</figcaption>
+        </figure>
+
+        <div class="case-body">
+          <p class="case-kicker">
+            <span class="case-number">02</span>
+            <span>Personal project · December 2026</span>
+          </p>
+          <h3 class="case-title" id="case-2-title">Hat-PenTest AI</h3>
+          <p class="case-summary">A local web app that runs security-testing tools and turns their output into a clear report.</p>
+
+          <dl class="case-points">
+            <div>
+              <dt>Problem</dt>
+              <dd>Security tools take time to set up, and their raw output is hard to read.</dd>
+            </div>
+            <div>
+              <dt>What I built</dt>
+              <dd>The app sets up the tools in Docker, runs them against authorised targets, and writes the results as a report.</dd>
+            </div>
+            <div>
+              <dt>Proof</dt>
+              <dd>In a test run on OWASP Juice Shop, a deliberately vulnerable practice app, it reported 4 weaknesses.</dd>
+            </div>
+          </dl>
+
+          <ul class="tally" aria-label="Weaknesses reported in the test run">
+            <li><span class="badge badge-critical">2 critical</span></li>
+            <li><span class="badge badge-high">2 high</span></li>
+          </ul>
+
+          <ul class="chips" aria-label="Built with">
+            <li>React</li><li>TypeScript</li><li>Django</li><li>PostgreSQL</li><li>Celery</li><li>Redis</li><li>Docker</li>
+          </ul>
+
+          <div class="case-links">
+            <a class="btn btn-primary" href="https://github.com/Francis054/Hat-PenTest-AI-Public" target="_blank" rel="noopener noreferrer">
+              <svg class="icon"><use href="#i-github"/></svg>
+              View the code<span class="visually-hidden"> for Hat-PenTest AI on GitHub (opens in a new tab)</span>
+            </a>
+            <span class="case-note">For authorised use only.</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Kanea Logistics -->
+      <article class="case" id="kanea" aria-labelledby="case-3-title">
+        <figure class="case-media">
+          <div class="report-card">
+            <div class="report-head">
+              <p class="micro-label">Penetration test report · Simulated client</p>
+              <p class="report-title">Kanea Logistics</p>
+              <p class="report-sub">10 findings, scored with CVSS v3.1</p>
+            </div>
+
+            <div class="sev-bar" aria-hidden="true">
+              <span class="sev-seg sev-critical"></span>
+              <span class="sev-seg sev-high"></span>
+              <span class="sev-seg sev-medium"></span>
+            </div>
+            <ul class="sev-legend">
+              <li><span class="sev-key sev-critical" aria-hidden="true"></span><strong>3</strong> critical</li>
+              <li><span class="sev-key sev-high" aria-hidden="true"></span><strong>4</strong> high</li>
+              <li><span class="sev-key sev-medium" aria-hidden="true"></span><strong>3</strong> medium</li>
+            </ul>
+
+            <ol class="days">
+              <li><span class="day-n">Day 1</span>Scope and rules</li>
+              <li><span class="day-n">Day 2</span>Reconnaissance</li>
+              <li><span class="day-n">Day 3</span>Phishing analysis</li>
+              <li><span class="day-n">Day 4</span>Malware evidence</li>
+              <li><span class="day-n">Day 5</span>20-page report</li>
+            </ol>
+          </div>
+          <figcaption>Summary of the final report. Kanea Logistics is a fictional company.</figcaption>
+        </figure>
+
+        <div class="case-body">
+          <p class="case-kicker">
+            <span class="case-number">03</span>
+            <span>Bootcamp team project · December 2026</span>
+          </p>
+          <h3 class="case-title" id="case-3-title">Kanea Logistics penetration test</h3>
+          <p class="case-summary">A five-day penetration test of a simulated client, done as a team.</p>
+
+          <ul class="tally" aria-label="Project type">
+            <li><span class="badge badge-indigo">Team project</span></li>
+            <li><span class="badge badge-slate">Simulated client</span></li>
+          </ul>
+
+          <dl class="case-points">
+            <div>
+              <dt>Problem</dt>
+              <dd>A fictional logistics company needed a full security test and a written report.</dd>
+            </div>
+            <div>
+              <dt>What we did</dt>
+              <dd>My team and I agreed the scope and rules, did reconnaissance, analysed phishing, examined malware evidence, and wrote the report.</dd>
+            </div>
+            <div>
+              <dt>Proof</dt>
+              <dd>A 20-page report with 10 findings: 3 critical, 4 high and 3 medium, each scored with CVSS v3.1.</dd>
+            </div>
+          </dl>
+
+          <div class="case-links">
+            <a class="btn btn-primary" href="https://github.com/Francis054/kanea-logistics-pentest-and-report/blob/main/day-5-final-report/Kanea-Logistics-Penetration-Test-Report.pdf" target="_blank" rel="noopener noreferrer">
+              <svg class="icon"><use href="#i-file"/></svg>
+              Read the report<span class="visually-hidden"> for the Kanea Logistics test, a PDF on GitHub (opens in a new tab)</span>
+            </a>
+            <a class="btn btn-secondary" href="https://github.com/Francis054/kanea-logistics-pentest-and-report" target="_blank" rel="noopener noreferrer">
+              <svg class="icon"><use href="#i-github"/></svg>
+              View the repository<span class="visually-hidden"> for the Kanea Logistics test on GitHub (opens in a new tab)</span>
+            </a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ More projects ============ -->
+  <section class="section section-tint" id="more" aria-labelledby="more-title">
+    <div class="container">
+      <header class="section-head">
+        <p class="eyebrow">More projects</p>
+        <h2 class="section-title" id="more-title">Smaller things I have built</h2>
+      </header>
+
+      <div class="grid grid-2">
+        <article class="card card-media">
+          <div class="card-shot">
+            <img src="assets/img/maison-aurea.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Maison Aurea home page: a jewellery store with a search bar, an offers banner, and men's and women's collections.">
+          </div>
+          <div class="card-body">
+            <p class="card-meta">Front-end demo · December 2026</p>
+            <h3 class="card-title">Maison Aurea</h3>
+            <p class="card-text">A demo online store for jewellery. It has no backend and uses simulated data.</p>
+            <ul class="chips" aria-label="Built with"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+            <p class="card-links">
+              <a class="text-link" href="https://francis054.github.io/maison-aurea-marketplace/" target="_blank" rel="noopener noreferrer">Open the demo<span class="visually-hidden"> of Maison Aurea (opens in a new tab)</span><svg class="icon"><use href="#i-external"/></svg></a>
+              <a class="text-link" href="https://github.com/Francis054/maison-aurea-marketplace" target="_blank" rel="noopener noreferrer">Code<span class="visually-hidden"> for Maison Aurea on GitHub (opens in a new tab)</span><svg class="icon"><use href="#i-external"/></svg></a>
+            </p>
+          </div>
+        </article>
+
+        <article class="card card-media">
+          <div class="card-shot">
+            <img src="assets/img/makola-run.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Makola Run start screen: the game title in Ghana's flag colours above a Start running button.">
+          </div>
+          <div class="card-body">
+            <p class="card-meta">Browser game · December 2026</p>
+            <h3 class="card-title">Makola Run</h3>
+            <p class="card-text">A Ghanaian three-lane runner game that plays in the browser.</p>
+            <ul class="chips" aria-label="Built with"><li>Three.js</li><li>React</li></ul>
+            <p class="card-links">
+              <a class="text-link" href="https://francis054.github.io/makola-run-game/" target="_blank" rel="noopener noreferrer">Play the game<span class="visually-hidden"> Makola Run (opens in a new tab)</span><svg class="icon"><use href="#i-external"/></svg></a>
+            </p>
+          </div>
+        </article>
+      </div>
+
+      <div class="grid grid-3">
+        <article class="card">
+          <div class="card-body">
+            <p class="card-meta">Command-line app · October 2026</p>
+            <h3 class="card-title">Susu Manager</h3>
+            <p class="card-text">Tracks savings groups, with part payments and payouts. Money is stored in whole pesewas, so amounts stay exact. It has 24 automated tests.</p>
+            <ul class="chips" aria-label="Built with"><li>TypeScript</li></ul>
+            <p class="card-links">
+              <a class="text-link" href="https://github.com/Francis054/Susu-Group-Tracker" target="_blank" rel="noopener noreferrer">Code<span class="visually-hidden"> for Susu Manager on GitHub (opens in a new tab)</span><svg class="icon"><use href="#i-external"/></svg></a>
+            </p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-body">
+            <p class="card-meta">REST API · July to August 2026</p>
+            <h3 class="card-title">Task API</h3>
+            <p class="card-text">A to-do API with a layered design and Swagger documentation. It starts with one command.</p>
+            <ul class="chips" aria-label="Built with"><li>Node.js</li><li>Express</li><li>TypeScript</li><li>PostgreSQL</li><li>Docker</li><li>Swagger</li></ul>
+            <p class="card-links">
+              <a class="text-link" href="https://github.com/Francis054/to-do-api" target="_blank" rel="noopener noreferrer">Code<span class="visually-hidden"> for Task API on GitHub (opens in a new tab)</span><svg class="icon"><use href="#i-external"/></svg></a>
+            </p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-body">
+            <p class="card-meta">University project · July to August 2026</p>
+            <h3 class="card-title">School Fee Payment Tracker</h3>
+            <p class="card-text">A desktop app that records school fee payments, with automated tests.</p>
+            <ul class="chips" aria-label="Built with"><li>Python</li><li>Tkinter</li><li>SQLite</li><li>pytest</li></ul>
+            <p class="card-links">
+              <a class="text-link" href="https://github.com/Francis054/school-fee-payment-tracker" target="_blank" rel="noopener noreferrer">Code<span class="visually-hidden"> for School Fee Payment Tracker on GitHub (opens in a new tab)</span><svg class="icon"><use href="#i-external"/></svg></a>
+            </p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Experience ============ -->
+  <section class="section" id="experience" aria-labelledby="experience-title">
+    <div class="container">
+      <header class="section-head">
+        <p class="eyebrow">Experience</p>
+        <h2 class="section-title" id="experience-title">Where I have worked and practised</h2>
+      </header>
+
+      <ol class="timeline">
+        <li class="timeline-item">
+          <p class="timeline-when">Internship · 2026</p>
+          <div class="timeline-what">
+            <h3 class="timeline-title">Backend AI Engineering Intern <span class="timeline-org">Flyrank</span></h3>
+            <ul class="plain-list">
+              <li>Built backend services and REST APIs in TypeScript and Node.js.</li>
+              <li>Wrote OpenAPI and Swagger documentation.</li>
+              <li>Worked on an AI workflow system.</li>
+              <li>Shipped my work through GitHub pull requests.</li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="timeline-item">
+          <p class="timeline-when">Mentorship project</p>
+          <div class="timeline-what">
+            <h3 class="timeline-title">Point of Sale backend</h3>
+            <ul class="plain-list">
+              <li>Built a Point of Sale backend in PHP and Laravel under a senior developer.</li>
+              <li>Wrote the data models, controllers and repositories.</li>
+              <li>Documented the API with Swagger.</li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="timeline-item">
+          <p class="timeline-when">Security practice</p>
+          <div class="timeline-what">
+            <h3 class="timeline-title">Hands-on security work</h3>
+            <ul class="plain-list">
+              <li>With a teammate, reviewed a Node.js training app and documented 8 weaknesses. We fixed the SQL injection and cross-site scripting.</li>
+              <li>Tested an IT college's web application with written permission.</li>
+              <li>Added security checks to a Jenkins pipeline.</li>
+            </ul>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ Achievements and training ============ -->
+  <section class="section section-tint" id="training" aria-labelledby="training-title">
+    <div class="container">
+      <header class="section-head">
+        <p class="eyebrow">Achievements and training</p>
+        <h2 class="section-title" id="training-title">What I have completed, and what I am studying</h2>
+      </header>
+
+      <ul class="grid grid-3 creds">
+        <li class="card cred cred-wide">
+          <div class="card-body">
+            <p class="cred-status"><span class="badge badge-mint">Completed</span><span class="cred-date">5 October to 18 December 2026</span></p>
+            <h3 class="card-title">Cybersecurity Bootcamp</h3>
+            <p class="cred-org">Maxim Nyansa Foundation</p>
+            <p class="card-text">I completed the bootcamp and received a certificate of participation. The Kanea Logistics penetration test was a team project in this bootcamp.</p>
+            <p class="card-links"><a class="text-link" href="#kanea">See the team project<svg class="icon"><use href="#i-arrow-right"/></svg></a></p>
+          </div>
+        </li>
+
+        <li class="card cred">
+          <div class="card-body">
+            <p class="cred-status"><span class="badge badge-mint">Earned</span></p>
+            <h3 class="card-title">Certified Network Security Fundamentals (CNSF)</h3>
+            <p class="cred-org">Red Team Leaders</p>
+          </div>
+        </li>
+
+        <li class="card cred">
+          <div class="card-body">
+            <p class="cred-status"><span class="badge badge-mint">Course</span><span class="cred-date">November 2026</span></p>
+            <h3 class="card-title">Application Security in DevSecOps</h3>
+            <p class="cred-org">LinkedIn Learning</p>
+          </div>
+        </li>
+
+        <li class="card cred">
+          <div class="card-body">
+            <p class="cred-status"><span class="badge badge-amber">In progress</span><span class="cred-date">GPA 3.85 out of 4.00</span></p>
+            <h3 class="card-title">BSc Software Development</h3>
+            <p class="cred-org">BYU-Idaho, through BYU-Pathway Worldwide</p>
+          </div>
+        </li>
+
+        <li class="card cred">
+          <div class="card-body">
+            <p class="cred-status"><span class="badge badge-slate">Studying for it</span><span class="cred-date">Not yet earned</span></p>
+            <h3 class="card-title">EXIN Cyber &amp; IT Security Foundation</h3>
+            <p class="cred-org">EXIN</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ Skills ============ -->
+  <section class="section" id="skills" aria-labelledby="skills-title">
+    <div class="container">
+      <header class="section-head">
+        <p class="eyebrow">Skills</p>
+        <h2 class="section-title" id="skills-title">Tools I use</h2>
+      </header>
+
+      <div class="skills">
+        <div class="skill-group">
+          <h3 class="skill-title">Security</h3>
+          <ul class="chips chips-lg">
+            <li>OWASP Top 10</li><li>Burp Suite</li><li>Nmap</li><li>Nessus</li><li>OpenVAS</li><li>Kali Linux</li><li>Wireshark</li><li>CVSS v3.1</li><li>Semgrep</li><li>Snyk</li><li>OWASP Dependency-Check</li><li>Jenkins</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h3 class="skill-title">Software</h3>
+          <ul class="chips chips-lg">
+            <li>JavaScript</li><li>TypeScript</li><li>React</li><li>Node.js</li><li>Express</li><li>Python</li><li>Django</li><li>PHP</li><li>Laravel</li><li>SQL</li><li>PostgreSQL</li><li>Docker</li><li>Git</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Contact ============ -->
+  <section class="section section-contact" id="contact" aria-labelledby="contact-title">
+    <div class="container">
+      <div class="contact-panel">
+        <div class="contact-copy">
+          <p class="eyebrow eyebrow-on-panel">Contact</p>
+          <h2 class="contact-title" id="contact-title">Email is the best way to reach me</h2>
+          <p class="contact-text">I am open to junior penetration testing, application security and software developer roles. I can work remotely from Ghana.</p>
+        </div>
+
+        <div class="contact-actions">
+          <div class="email-row">
+            <a class="email-link" id="email-link" href="mailto:francisdey054@gmail.com">
+              <svg class="icon"><use href="#i-mail"/></svg>
+              <span>francisdey054@gmail.com</span>
+            </a>
+            <button class="btn btn-on-panel copy-btn" id="copy-email" type="button" data-copy="francisdey054@gmail.com">
+              <svg class="icon icon-copy"><use href="#i-copy"/></svg>
+              <svg class="icon icon-done"><use href="#i-check"/></svg>
+              <span class="copy-label">Copy address</span>
+            </button>
+          </div>
+          <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+
+          <ul class="social-list">
+            <li>
+              <a class="btn btn-panel-outline" href="https://www.linkedin.com/in/francis-dey-67763636b" target="_blank" rel="noopener noreferrer">
+                <svg class="icon"><use href="#i-linkedin"/></svg>
+                LinkedIn<span class="visually-hidden"> profile (opens in a new tab)</span>
+              </a>
+            </li>
+            <li>
+              <a class="btn btn-panel-outline" href="https://github.com/Francis054" target="_blank" rel="noopener noreferrer">
+                <svg class="icon"><use href="#i-github"/></svg>
+                GitHub<span class="visually-hidden"> profile (opens in a new tab)</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <p class="footer-name">Francis Dey · Ghana</p>
+    <ul class="footer-links">
+      <li><a href="mailto:francisdey054@gmail.com">Email</a></li>
+      <li><a href="https://www.linkedin.com/in/francis-dey-67763636b" target="_blank" rel="noopener noreferrer">LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+      <li><a href="https://github.com/Francis054" target="_blank" rel="noopener noreferrer">GitHub<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+      <li><a href="#top">Back to top</a></li>
+    </ul>
+    <p class="footer-note">Built with plain HTML, CSS and JavaScript. No trackers.</p>
+  </div>
+</footer>
+
+</body>
+</html>
