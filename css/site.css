@@ -100,6 +100,12 @@
   --radius-badge: 2px;
   --radius-chip:  12px;
 
+  /* Motion: one easing curve and three speeds for the whole site. */
+  --ease:  cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-1: 150ms; /* hover and press */
+  --dur-2: 260ms; /* small state changes, theme cross-fade */
+  --dur-3: 640ms; /* entrances and reveals */
+
   --container: 1160px;
   --topbar-h: 64px;
 }
@@ -408,7 +414,7 @@ main:focus { outline: none; }
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
-  transition: color 0.15s ease, background-color 0.15s ease;
+  transition: color var(--dur-1) var(--ease), background-color var(--dur-1) var(--ease);
 }
 .nav-list a:hover { color: var(--color-brand); background: var(--color-card-opaque); }
 .nav-list a[aria-current="true"] { color: var(--color-brand); box-shadow: inset 0 -2px 0 var(--color-brand-indigo); border-radius: 0; }
@@ -432,7 +438,7 @@ main:focus { outline: none; }
   border-radius: var(--radius-card);
   color: var(--color-text-secondary);
   cursor: pointer;
-  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+  transition: color var(--dur-1) var(--ease), border-color var(--dur-1) var(--ease), background-color var(--dur-1) var(--ease);
 }
 .js .theme-toggle { display: inline-flex; }
 .theme-toggle:hover { color: var(--color-brand); border-color: var(--color-brand-indigo); background: var(--color-card-opaque); }
@@ -455,7 +461,7 @@ main:focus { outline: none; }
   line-height: 1.2;
   text-decoration: none;
   cursor: pointer;
-  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+  transition: color var(--dur-1) var(--ease), background-color var(--dur-1) var(--ease), border-color var(--dur-1) var(--ease), box-shadow var(--dur-1) var(--ease), transform var(--dur-1) var(--ease);
 }
 .btn:active { transform: translateY(1px); }
 .btn-lg { min-height: 52px; padding-inline: var(--space-5); font-size: 16px; }
@@ -640,6 +646,7 @@ main:focus { outline: none; }
   border-top: 1px solid var(--color-border-strong);
 }
 .proof dt {
+  font-variant-numeric: tabular-nums;
   font-size: clamp(26px, 4vw, 36px);
   font-weight: 900;
   line-height: 1.1;
@@ -1029,7 +1036,7 @@ main:focus { outline: none; }
     backdrop-filter: blur(10px);
     color: var(--color-text-secondary);
     text-decoration: none;
-    transition: transform 0.15s ease, border-color 0.15s ease;
+    transition: transform var(--dur-1) var(--ease), border-color var(--dur-1) var(--ease);
   }
   .focus-card:hover { transform: translateY(-2px); border-color: var(--color-brand-indigo); }
   .focus-card-title { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; color: var(--color-text-heading); }
@@ -1064,25 +1071,107 @@ main:focus { outline: none; }
 
 /* -------------------------------------------------------- 6. Motion and print */
 
-@media (prefers-reduced-motion: no-preference) {
-  .hero-copy > *,
-  .hero-portrait {
-    animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  }
-  .hero-copy > :nth-child(2) { animation-delay: 0.05s; }
-  .hero-copy > :nth-child(3) { animation-delay: 0.1s; }
-  .hero-copy > :nth-child(4) { animation-delay: 0.15s; }
-  .hero-copy > :nth-child(5) { animation-delay: 0.2s; }
-  .hero-copy > :nth-child(6) { animation-delay: 0.25s; }
-  .hero-portrait { animation-delay: 0.1s; }
+/* Rules for all motion here:
+ * - Only transform and opacity move, so nothing shifts the layout.
+ * - Entrance keyframes have a "from" state only and fill backwards. The resting
+ *   state is always the normal, visible page, so content cannot get stuck
+ *   hidden if JavaScript fails, when printing, or in a full-page capture.
+ * - Everything sits inside the no-preference query. With reduced motion the
+ *   page is simply still.
+ */
 
-  .card-media .card-shot img { transition: transform 0.4s ease; }
+@keyframes rise        { from { opacity: 0; transform: translateY(14px); } }
+@keyframes arch-in     { from { opacity: 0; transform: translateY(24px) scale(0.96); } }
+@keyframes outline-in  { from { opacity: 0; transform: translate(0, 0); } }
+@keyframes grow-x      { from { transform: scaleX(0); } }
+@keyframes pop         { from { opacity: 0; transform: scale(0.5); } }
+@keyframes progress    { to   { transform: scaleX(1); } }
+
+@media (prefers-reduced-motion: no-preference) {
+
+  /* ---- Hero entrance: runs once on load, pure CSS ---- */
+  .hero-copy > *,
+  .hero-portrait,
+  .proof-strip {
+    animation: rise var(--dur-3) var(--ease) backwards;
+  }
+  .hero-copy > :nth-child(2) { animation-delay: 60ms; }
+  .hero-copy > :nth-child(3) { animation-delay: 120ms; }
+  .hero-copy > :nth-child(4) { animation-delay: 180ms; }
+  .hero-copy > :nth-child(5) { animation-delay: 240ms; }
+  .hero-copy > :nth-child(6) { animation-delay: 300ms; }
+  .hero-portrait { animation-delay: 100ms; }
+  .proof-strip   { animation-delay: 380ms; }
+
+  /* ---- Reveal on scroll ----
+     site.js adds .reveal-run just before a block scrolls into view.
+     .reveal-d1 to .reveal-d3 stagger blocks that share a row. */
+  .reveal-run { animation: rise var(--dur-3) var(--ease) 80ms backwards; }
+  .reveal-d1  { animation-delay: 150ms; }
+  .reveal-d2  { animation-delay: 220ms; }
+  .reveal-d3  { animation-delay: 290ms; }
+
+  /* The severity bar fills in, one level after another. */
+  .sev-seg { transform-origin: 0 50%; }
+  .reveal-run .sev-seg { animation: grow-x var(--dur-3) var(--ease) backwards; }
+  .reveal-run .sev-seg.sev-critical { animation-delay: 260ms; }
+  .reveal-run .sev-seg.sev-high     { animation-delay: 400ms; }
+  .reveal-run .sev-seg.sev-medium   { animation-delay: 540ms; }
+
+  /* ---- Theme change: the whole page cross-fades (View Transitions) ---- */
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 260ms;
+    animation-timing-function: ease-in-out;
+  }
+
+  /* ---- Reading progress: a thin line under the top bar ---- */
+  @supports (animation-timeline: scroll()) {
+    .topbar::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      background: var(--color-brand-teal);
+      transform: scaleX(0);
+      transform-origin: 0 50%;
+      animation: progress linear both;
+      animation-timeline: scroll(root block);
+      pointer-events: none;
+    }
+  }
+
+  /* ---- Hover and press ---- */
+  .btn .icon,
+  .text-link .icon { transition: transform var(--dur-2) var(--ease); }
+  .btn-lg:hover .icon { transform: translateY(2px); }
+  .text-link:hover .icon { transform: translate(2px, -2px); }
+  .text-link[href^="#"]:hover .icon { transform: translateX(3px); }
+
+  .copy-btn.is-copied .icon-done { animation: pop var(--dur-2) var(--ease) backwards; }
+
+  .card-media .card-shot img { transition: transform var(--dur-3) var(--ease); }
   .card-media:hover .card-shot img { transform: scale(1.02); }
 }
 
-@keyframes rise {
-  from { opacity: 0; transform: translateY(12px); }
-  to   { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .grid > .card:not(.cred) { transition: transform var(--dur-2) var(--ease), border-color var(--dur-2) var(--ease); }
+  .grid > .card:not(.cred):hover { transform: translateY(-3px); border-color: var(--color-border-strong); }
+}
+
+/* Desktop hero: the arch rises, the photo follows, the outline slides out
+   from behind the arch, then the small card arrives. */
+@media (prefers-reduced-motion: no-preference) and (min-width: 860px) {
+  .hero-portrait { animation: none; }
+  .hero-portrait::before {
+    transform-origin: 50% 100%;
+    animation: arch-in var(--dur-3) var(--ease) 80ms backwards;
+  }
+  .portrait-frame { animation: rise var(--dur-3) var(--ease) 180ms backwards; }
+  .hero-portrait::after { animation: outline-in var(--dur-3) var(--ease) 460ms backwards; }
+  .focus-card { animation: rise var(--dur-3) var(--ease) 560ms backwards; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1090,9 +1179,8 @@ main:focus { outline: none; }
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    animation: none !important;
+    transition: none !important;
   }
 }
 
@@ -1100,4 +1188,16 @@ main:focus { outline: none; }
   .topbar, .skip-link, .theme-toggle, .copy-btn, .hero-actions { display: none !important; }
   .section { padding-block: 24px; }
   .card, .shot, .report-card, .contact-panel { box-shadow: none; }
+  *,
+  *::before,
+  *::after { animation: none !important; transition: none !important; }
 }
+
+/* Set by site.js once the opening animation has finished, so it never replays. */
+.entered .hero-copy > *,
+.entered .hero-portrait,
+.entered .hero-portrait::before,
+.entered .hero-portrait::after,
+.entered .portrait-frame,
+.entered .focus-card,
+.entered .proof-strip { animation: none !important; }
