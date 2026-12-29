@@ -621,6 +621,14 @@ main:focus { outline: none; }
   transform: scale(1.25);
   transform-origin: 52% 18%;
 }
+/* Colour photo in light mode, black and white photo in dark mode. */
+.portrait-frame .portrait-dark { display: none; }
+[data-theme="dark"] .portrait-frame .portrait-light { display: none; }
+[data-theme="dark"] .portrait-frame .portrait-dark { display: block; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .portrait-frame .portrait-light { display: none; }
+  :root:not([data-theme="light"]) .portrait-frame .portrait-dark { display: block; }
+}
 .focus-card { display: none; }
 
 .proof-strip {
